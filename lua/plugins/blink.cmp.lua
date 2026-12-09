@@ -1,15 +1,13 @@
 return {
     'saghen/blink.cmp',
+    -- pinned to the v1 line; v2 is under active development with many breaking
+    -- changes. v1 downloads a prebuilt fuzzy matcher during setup, so it needs
+    -- neither a `build` step nor the `saghen/blink.lib` dependency that v2 requires.
+    version = '1.*',
     dependencies = {
-        'saghen/blink.lib',
         -- optional: provides snippets for the snippet source
         'rafamadriz/friendly-snippets',
     },
-    build = function()
-        require('blink.cmp').build():wait(60000)
-        -- build the fuzzy matcher, optionally add a timeout to `pwait(timeout_ms)`
-        -- you can use `gb` in `:Lazy` to rebuild the plugin as needed
-    end,
     ---@module 'blink.cmp'
     ---@type blink.cmp.Config
     opts = {
@@ -44,12 +42,13 @@ return {
 
         signature = { enabled = true },
 
-        -- (Default) Rust fuzzy matcher for typo resistance and significantly better performance
-        -- You may use a lua implementation instead by using `implementation = "lua"` or fallback to the lua implementation,
-        -- when the Rust fuzzy matcher is not available, by using `implementation = "prefer_rust"`
+        -- Rust fuzzy matcher for typo resistance and significantly better performance,
+        -- falling back to the lua implementation when the prebuilt binary isn't
+        -- available (rather than erroring out and taking completion down with it).
+        -- Use `implementation = "lua"` to always use lua, or "rust" to hard-require it.
         --
         -- See the fuzzy documentation for more information
-        fuzzy = { implementation = "rust" }
+        fuzzy = { implementation = "prefer_rust" }
     },
     opts_extend = { "sources.default" }
 }
