@@ -90,7 +90,7 @@
       "src": "https://github.com/rcarriga/nvim-notify"
     },
     "nvim-treesitter": {
-      "rev": "9b54e11ab8a2b8c444488c2f057398f5526c60cd",
+      "rev": "ac130d8d0b6bbcd7e1bb77c350790739557b224b",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
