@@ -1,10 +1,9 @@
-return {
-    "mfussenegger/nvim-dap",
-    dependencies = {
-        "rcarriga/nvim-dap-ui",
-    },
-    config = function()
-        require "config.nvim-dap"
-    end,
-    event = "VeryLazy",
-}
+local u = require("config.pack-util")
+
+u.add({
+    u.gh("nvim-neotest/nvim-nio"),
+    u.gh("mfussenegger/nvim-dap"),
+    u.gh("rcarriga/nvim-dap-ui"),
+})
+
+require("config.nvim-dap")

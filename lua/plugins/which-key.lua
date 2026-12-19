@@ -1,4 +1,3 @@
-return {
-    "folke/which-key.nvim",
-    event = "VeryLazy"
-}
+local u = require("config.pack-util")
+
+u.add({ u.gh("folke/which-key.nvim") })

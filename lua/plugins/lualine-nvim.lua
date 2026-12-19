@@ -1,11 +1,12 @@
-return {
-    'nvim-lualine/lualine.nvim',
-    dependencies = { 'nvim-tree/nvim-web-devicons' },
-    init = function()
-        require('lualine').setup({
-            options = {
-                globalstatus = true,
-            }
-        })
-    end
-}
+local u = require("config.pack-util")
+
+u.add({
+    u.gh("nvim-tree/nvim-web-devicons"),
+    u.gh("nvim-lualine/lualine.nvim"),
+})
+
+require("lualine").setup({
+    options = {
+        globalstatus = true,
+    }
+})

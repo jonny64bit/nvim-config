@@ -1,8 +1,10 @@
-return {
-    "m4xshen/hardtime.nvim",
-    lazy = false,
-    dependencies = { "MunifTanjim/nui.nvim" },
-    opts = {
-        restriction_mode = "hint"
-    },
-}
+local u = require("config.pack-util")
+
+u.add({
+    u.gh("MunifTanjim/nui.nvim"),
+    u.gh("m4xshen/hardtime.nvim"),
+})
+
+require("hardtime").setup({
+    restriction_mode = "hint"
+})

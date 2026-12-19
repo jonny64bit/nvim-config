@@ -1,7 +1,7 @@
-return {
-    "lukas-reineke/indent-blankline.nvim",
-    main = "ibl",
-    ---@module "ibl"
-    ---@type ibl.config
-    opts = {},
-}
+local u = require("config.pack-util")
+
+u.add({ u.gh("lukas-reineke/indent-blankline.nvim") })
+
+---@module "ibl"
+---@type ibl.config
+require("ibl").setup({})
