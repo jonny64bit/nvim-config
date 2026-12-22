@@ -77,6 +77,18 @@ wk.add({
     -- Flash
     { "<leader>s", function() require("flash").jump() end, mode = { "n", "x", "o" }, desc = "Flash", icon = "" },
 
+    -- Hardtime
+    {
+        "<leader>h",
+        function()
+            local ht = require("hardtime")
+            ht.toggle()
+            vim.notify("Hardtime " .. (ht.is_plugin_enabled and "enabled" or "disabled"))
+        end,
+        desc = "Toggle Hardtime",
+        icon = "󰓅",
+    },
+
     -- Test (neotest)
     { "<leader>t", group = "Test", icon = "󰙨" },
     { "<leader>ta", function() require("neotest").run.run({ suite = true }) end, desc = "All Tests", icon = "" },

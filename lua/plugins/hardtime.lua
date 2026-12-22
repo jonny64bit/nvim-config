@@ -6,5 +6,6 @@ u.add({
 })
 
 require("hardtime").setup({
+    enabled = false, -- off by default; toggle with <leader>h
     restriction_mode = "hint"
 })
